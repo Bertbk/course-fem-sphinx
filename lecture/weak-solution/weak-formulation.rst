@@ -138,89 +138,13 @@ Ainsi, et toujours sans regarder la régularité de :math:`u` (ni de :math:`v`),
 
 .. prf:remark::
 
-  Attention, sur le bord :math:`\Gamma`, :math:`\dn u= 0` n'implique pas :math:`u = 0` !
+  Attention, :math:`\dn u|_{\Gamma}= 0` n'implique pas :math:`u|_{\Gamma} = 0` !
 
 Nous pouvons maintenant définir plus proprement la quantité :math:`v`. Appelée *fonction test* elle n'a d'autre rôle que de "tester" la solution. L'idée de la formulation faible est de chercher une solution qui vérifie l'EDP, non pas point à point (au sens fort, donc) mais "en moyenne", via l'intégrale. En mécanique, :math:`v` est appelé "travaux virtuels" (avec la méthode éponyme qui est, en fait, la formulation faible) : cette quantité est arbitraire et n'est utile que pour écrire le problème faible :eq:`eq-faible`.
-
-.. Les conditions de Dirichlet et de Neumann sont imposées différemment : la condition de Neumann apparait naturellement dans la formulation faible, en remplaçant simplement :math:`\dn u` par sa valeur, c'est pourquoi on parle de *condition naturelle*. À l'inverse, la condition de Dirichlet est dite *condition essentielle* et est imposée à la solution ou plutôt, à l'espace fonctionnel contenant la solution.
-
-..   Espace Fonctionnel
-  ------------------
-
-  Délimitons maintenant et avec plus de précisions les espaces fonctionnels auxquels :math:`u` et :math:`v` appartiennent. Comme nous cherchons :math:`u` sous la forme d'une solution faible, nous n'avons pas besoin d'imposer à :math:`u` d'être continu, ni même de posséder une valeur en chaque point de l'espace. C'est pour cela que nous travaillerons avec des fonctions de carré intégrable et l'espace :math:`\Lo` :
-
-  .. math::  \Lo = \enstq{f\colon \Omega\to\Rb}{\int_{\Omega}\abs{f}^2 < \infty},
-
-  avec son produit scalaire usuel et sa norme qui en dérive
-
-  .. math::  \PSL{u}{v} =\int_{\Omega}uv \qquad \normL{u}^2=\int_{\Omega}\abs{u}^2.
-    
-  Cet espace n'est pas suffisant car nous avons besoin de dériver :math:`u` et :math:`v` dans la formulation faible. Nous introduisons alors l'espace de Sobolev [#]_
-
-  .. math::  \Ho = \enstq{f\in\Lo}{\partial_{x_i}f \in\Lo, \forall i=1,\ldots,d},
-
-  et lui associons son produit scalaire et sa norme dérivée
-
-  .. math::
-
-    \begin{aligned}
-      \PSH{u}{v} &= \int_{\Omega} uv  + \int_{\Omega}\nabla u\cdot\nabla v &\normH{u}^2 &= \int_{\Omega}\abs{u}^2 + \int_{\Omega} \norm{\nabla u}^2 \\ 
-                &= \PSL{u}{v}  + \PS{\nabla u}{\nabla v}_{(\Lo)^d}  & &=\normL{u}^2 + \norm{\nabla u}_{(\Lo)^d}^2
-    \end{aligned}
-
-
-
-  .. prf:remark::
-    
-    Les espaces de Sobolev sont aussi appelés espace d'énergie : les quantités qui le composent sont *d'énergie finie* et ont plus de liberté que les fonctions continues, elles peuvent par exemple (et sous conditions) être singulière en certains points, comme l'énergie.
-
-
-  .. prf:remark::
-
-    Si vous n'avez encore jamais rencontré ces espace de Sobolev, comme :math:`\Ho`, il doivent vous sembler contradictoires avec tout ce que vous avez appris jusque là, notamment par la présence de la dérivée :math:`\partial_{x_i}f \in\Lo`. Une fonction de :math:`\Lo` n'est déjà pas forcément continue ni même définie en tout point, alors comment peut-elle être dérivable ?  Prendre la restriction d'une fonction :math:`\Ho` sur :math:`\GammaD`, une partie du bord, n'a pas non plus de sens *à ce niveau de lecture du cours*. En effet, nous savons qu'un élément de :math:`\Lo` est en fait une classe de fonction et en prendre sa valeur sur un point une une ligne n'a pas de sens a priori.
-
-    Mathématiquement, la dérivée qui apparait ici n'est pas la dérivée *au sens classique* mais *au sens faible*, que nous définirons plus tard. Cependant, si les dérivées au sens classique et au sens faible existent, alors elles sont identiques. De plus et en pratique, toutes les fonctions que nous verrons seront (très) régulières c'est pourquoi, pour le moment, vous pouvez faire "comme si" ce sont des dérivées classiques et accepter que les espace :math:`\Lo` et :math:`\Ho` "ressemblent" aux espaces :math:`\Cscr^0(\overline{\Omega})` et :math:`\Cscr^1(\overline{\Omega})`.
-
-
-  Formulation Variationnelle dans les Sobolev
-  -------------------------------------------
-
-  Nous écrivons maintenant la formulation faible dans les bons espaces :
-
-  .. math:: 
-
-    \left\{
-    \begin{array}{l}
-      \text{Trouver } u \in\Ho \text{ tel que }\\
-      u = \gD \quad \text{ sur } \GammaD\\
-      \displaystyle \int_{\Omega}\nabla u \cdot\nabla v+ c\int_{\Omega}uv = \int_{\Omega}fv +  \int_{\GammaN} \gN v, \quad \forall v \in \Ho \text{ tel que } v|_{\GammaD}=0.
-    \end{array}
-    \right.
-
-
-  Nous remarquons que dans cette formulation faible, :math:`v` et :math:`u` satisfont tous deux une conditions de Dirichlet mais différentes : hétérogène pour :math:`u` et homogène pour :math:`v`, mais tous deux appartiennent à :math:`\Ho`. Les données doivent, de leur côté, appartenir aux espaces suivants :
-
-  .. math::
-
-    f \in \Lo, \qquad
-    \gN \in L^2(\GammaN),\qquad
-    \gD \in H^{1/2}(\GammaD).
-
-  L'espace :math:`L^2(\GammaN)` est l'espace des fonctions de carré intégrable sur :math:`\GammaN` (intégrale 1D). Le dernier espace est assez particulier. Il s'agit de l'espace des restrictions sur :math:`\GammaD` des fonctions de :math:`\Ho`. Autrement dit, si :math:`g_0\in H^{1/2}(\GammaD)`, alors il existe :math:`v_0\in\Ho` telle que :math:`v_0|_{\GammaD} = g_0`.
-
-.. raw:: html
-
-  <div id="app-weak-formulation" class="app-container">
-  <p>Même si nous n'avons pas encore parcouru toutes les conditions aux limites possibles, l'application ci-dessous (hautement inspiré des apps développées par <a href="http://minapecheux.com/wp/">Mina Pêcheux</a>), permet de comprendre l’influence des conditions aux limites et des autres paramètres sur la "forme" de la formulation faible :</p>
-  <iframe id="iframe-weak-formulation" class="app-content" src='../../../_static/app/weak-formulation/index.html' scrolling="no"></iframe>
-  </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.1/iframeResizer.min.js" integrity="sha512-ngVIPTfUxNHrVs52hA0CaOVwC3/do2W4jUEJIufgZQicmY27iAJAind8BPtK2LoyIGiAFcOkjO18r5dTUNLFAw==" crossorigin="anonymous"></script>
-  <script>
-  iFrameResize({}, '#iframe-weak-formulation')
-  </script>
 
 
 
 .. [#] Pierre-Simon Laplace (1749 -- 1827).
 .. [#] George Green (1793 -- 1841). Mathématicien britannique (quasi) auto-didacte.
-.. [#] Du nom de son découvreur, Sergei Sobolev (1908 -- 1989), mathématicien Russe.
+
+

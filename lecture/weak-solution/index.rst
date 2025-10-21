@@ -17,5 +17,6 @@ Formulations Faibles
   weak-formulation
   lax-milgram
   sobolev-spaces
-  exemple
+  example
+  app-weak-formulation
 

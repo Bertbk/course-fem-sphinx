@@ -44,7 +44,7 @@ Les deux propriétés suivantes des matrices de masse et de rigidité ont une ut
 
 .. prf:proof::
 
-  Nous utilisons le :numref:`lemme {number} <_lemma-sum-form-function>`  pour obtenir la première relation
+  Nous utilisons le :numref:`lemme {number} <lemma-sum-form-function>`  pour obtenir la première relation
 
   .. math::
   
@@ -62,7 +62,7 @@ Les deux propriétés suivantes des matrices de masse et de rigidité ont une ut
 
 .. prf:remark::
 
-  La matrice de masse devrait plutôt s'appeler *matrice de volume* car elle mesure le volume et non la masse...
+  La matrice de masse devrait plutôt s'appeler *matrice de volume* car elle mesure le volume et non la masse.
 
 Contribution élémentaire
 ------------------------

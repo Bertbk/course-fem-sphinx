@@ -2,7 +2,7 @@
 Théorème de Lax-Milgram
 =======================
 
-Nous pouvons maintenant énoncer le théorème de Lax-Milgram (**à connaître par cœur**).
+Toujours sans nous préoccuper des espaces fonctionnelles, nous devons énoncer le théorème central de ce cours à savoir celui de Lax-Milgram (**à connaître par cœur**).
 
 .. prf:theorem:: de Lax-Milgram
 
@@ -103,4 +103,4 @@ Nous pouvons maintenant énoncer le théorème de Lax-Milgram (**à connaître p
   À quoi sert ce théorème ? Sous réserve de 4 hypothèses, nous aurons la garantie que la formulation faible obtenue précédemment admet une solution (ce qui est bien) et que cette solution est unique (encore mieux !). Il est donc d'une importance capitale.
 
 
-Avant de pouvoir appliquer ce théorème proprement dit, nous devons connaître un peu mieux les espaces de Sobolev : Hilbert ? Norme ? Tant de questions.
+Pour pouvoir appliquer ce théorème, notre mission est de trouver un espace fonctionnel qui soit complet. C'est le but de la prochaine section.

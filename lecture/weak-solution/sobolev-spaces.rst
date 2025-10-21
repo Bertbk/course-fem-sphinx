@@ -4,17 +4,28 @@ Espaces de Sobolev
 Espace :math:`\Lo`
 ------------------
 
-Rappelons que l'espace :math:`\Lo` est l'espace des fonctions de carré mesurable (au sens de Lebesgue). Muni du produit scalaire
+Délimitons maintenant et avec plus de précisions les espaces fonctionnels auxquels :math:`u` et :math:`v` appartiennent. Pour pouvoir appliquer le Théorème de Lax Milgram, nous avons besoin d'espaces fonctionnels de Hilbert. D'autre part, comme :math:`u` est recherché sous la forme d'une solution faible, nous n'avons pas besoin d'imposer à :math:`u` d'être continu, ni même de posséder une valeur en chaque point de l'espace. C'est pour cela que nous travaillerons avec des fonctions de carré intégrable (au sens de Lebesgue) et l'espace :math:`\Lo` :
+
+
+.. math::  \Lo = \enstq{f\colon \Omega\to\Rb}{\int_{\Omega}\abs{f}^2 < \infty}.
+
+Rappelons que cet espace :math:`\Lo` est un espace de Hilbert lorsqu'il est muni du produit scalaire
 
 
 .. math:: \PSL{f}{g} = \int_{\Omega} f(\xx)g(\xx)\diff \xx,
 
-
-l'espace :math:`\Lo` est un espace de Hilbert, de norme induite :
+et de sa norme induite :
 
 .. math:: \normL{f} = \left(\int_{\Omega} \abs{f(\xx)}^2\diff \xx\right)^{\frac{1}{2}}.
 
 Il est important de remarquer qu'une fonction de :math:`\Lo` est définie **presque partout**. Autrement dit, deux fonctions :math:`f` et :math:`g` de :math:`\Lo` peuvent être *égales* tout en ayant des valeurs différentes sur un sous-ensemble :math:`\omega` de :math:`\Omega`, de mesure nulle. Une fonction de :math:`\Lo` désigne en réalité une *classe de fonctions*.
+
+
+L'espace :math:`\Lo` est un "petit" espace de Hilbert qui contient :math:`\Cscr^1(\Omega)`. Nous nous rapprochons du but... Cependant les fonctions de :math:`\Lo` ne sont pas dérivables ! Elles ne sont donc pas utilisables en pratique dans les formulations faibles. C'est tout l'objet de la section suivante : proposer une nouvelle forme de dérivation *plus faible*, c'est-à-dire ici, qui ne requiert pas de continuité.
+
+
+Dérivée faible
+--------------
 
 Introduisons l'espace :math:`\Cscr^{\infty}_c(\Omega)` des fonctions :math:`\Cscr^{\infty}` sur :math:`\Omega` à support compact dans :math:`\Omega` :
 
@@ -54,11 +65,7 @@ Autrement dit, pour tout élément :math:`f` de :math:`\Lo`, il existe une suite
 
   d'où :math:`f` est nulle "au sens de" :math:`\Lo`, c'est-à-dire que :math:`f(\xx)=0` presque partout.
 
-
-L'espace :math:`\Lo` est un "petit" espace de Hilbert qui contient :math:`\Cscr^1(\Omega)`. Nous nous rapprochons du but... Cependant les fonctions de :math:`\Lo` ne sont pas dérivables ! Elles ne sont donc pas utilisables en pratique dans les formulations faibles. C'est tout l'objet de la section suivante : proposer une nouvelle forme de dérivation *plus faible*, c'est-à-dire ici, qui ne requiert pas de continuité.
-
-Dérivée faible
---------------
+Nous pouvons maintenant définir la dérivée faible.
 
 .. prf:definition:: 
 
@@ -122,7 +129,7 @@ Le lien entre *dérivée faible* et *dérivée forte* (ou *classique*) est maint
 Espace de Sobolev :math:`\Ho`
 -----------------------------
 
-Nous disposons maintenant des outils nécessaires pour introduire l'espace de Sobolev :math:`H^1(\Omega)` des fonctions de carré intégrable et dérivables au sens faible dans chaque direction (:math:`d=2,3` est la dimension) :
+Nous disposons maintenant des outils nécessaires pour introduire l'espace de Sobolev [#]_ :math:`H^1(\Omega)` des fonctions de carré intégrable et dérivables au sens faible dans chaque direction (:math:`d=2,3` est la dimension) :
 
 .. math:: H^1(\Omega) = \enstq{u\in \Lo}{\nabla u \in (\Lo)^d}.
 
@@ -212,3 +219,18 @@ Nous avons également le résultat de densité suivant
 
 En particulier, l'espace :math:`\Cscr^{1}(\Omega)`, qui contient :math:`\Cscr^{\infty}_c(\Omega)`, est dense dans :math:`H^1(\Omega)` pour la norme :math:`\normH{\cdot}`. Ce résultat nous dit que :math:`H^1(\Omega)` est le "plus petit" espace complet contenant :math:`\Cscr^{1}(\Omega)` : c'est ce que nous cherchions !
 
+
+.. prf:remark::
+    
+  Les espaces de Sobolev sont aussi appelés espace d'énergie : les quantités qui le composent sont *d'énergie finie* et ont plus de liberté que les fonctions continues, elles peuvent par exemple (et sous conditions) être singulière en certains points, comme l'énergie.
+
+
+.. prf:remark::
+
+  Si vous n'aviez encore jamais rencontré ces espace de Sobolev, comme :math:`\Ho`, il doivent vous sembler contradictoires avec tout ce que vous avez appris jusque là, notamment par la présence de la dérivée :math:`\partial_{x_i}f \in\Lo`. Une fonction de :math:`\Lo` n'est déjà pas forcément continue ni même définie en tout point, alors comment peut-elle être dérivable ?  Prendre la restriction d'une fonction :math:`\Ho` sur :math:`\GammaD`, une partie du bord, n'a pas non plus de sens *à ce niveau de lecture du cours*. En effet, nous savons qu'un élément de :math:`\Lo` est en fait une classe de fonction et en prendre sa valeur sur un point une une ligne n'a pas de sens a priori. Nous verrons cela dans la section sur :ref:`les Conditions de Neumann <sec-neumann-heterogene>`
+
+  Mathématiquement, nous savons maintenant que la dérivée qui apparait ici n'est pas la dérivée *au sens classique* mais *au sens faible*. Cependant, si les dérivées au sens classique et au sens faible existent, alors elles sont identiques. De plus et en pratique, toutes les fonctions que nous verrons seront (très) régulières c'est pourquoi, pour le moment et si vous n'avez pas encore bien assimilé le concept, vous pouvez faire "comme si" ce sont des dérivées classiques et accepter que les espace :math:`\Lo` et :math:`\Ho` "ressemblent" aux espaces :math:`\Cscr^0(\overline{\Omega})` et :math:`\Cscr^1(\overline{\Omega})`.
+
+
+
+.. [#] Du nom de son découvreur, `Sergueï Sobolev (1908 -- 1989) <https://fr.wikipedia.org/wiki/Sergue%C3%AF_Sobolev>`_, mathématicien Russe.
