@@ -75,19 +75,16 @@ Cette propriété est extrêmement pratique pour les éléments finis et l'algor
 Du COO au Dense
 ++++++++++++++++
 
-Pour reconstuire la matrice sous format dense, le pseudo-code ci-dessous fonctionnerait et autorise d'avoir une dupplication de coefficients (du fait du :code:`+=` ):
+Pour reconstuire la matrice sous format dense, le pseudo-code ci-dessous fonctionnerait et autorise d'avoir plusieurs coefficients aux mêmes indices :code:`i` et :code:`j` (du fait du :code:`+=` ):
 
 .. code-block:: bash
 
   A = zeros(N,N)
   for (i = 0; i < row.size(); i++)
-    A(row[i], col[i]) = val[i]
+    A(row[i], col[i]) += val[i]
   end
 
 
-.. prf:remark::
-
-  En cas de doublon de coefficient, il suffirait d'utiliser :code:`+=` plutôt que le signe :code:`=`. Cependant, nous n'autoriserons pas les doublons pour faciliter le convertisseur vers le format CSR.
 
 
 Produit Matrice-Vecteur

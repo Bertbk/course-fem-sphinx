@@ -6,7 +6,7 @@ Conditions de Neumann hétérogène
 Théorie
 -------
 
-Rajoutons maintenant la condition de Neumann hétérogène à notre problème (:math:`\gN \neq 0`) :
+Étudions le problème suivant avec condition de Neumann hétérogène (:math:`\gN \neq 0`) :
 
 .. math::
 
@@ -101,9 +101,9 @@ Les coefficients de la matrice :math:`A` et du vecteur :math:`B` sont donnés pa
 
   \begin{aligned}
     A&=(A_{I,J})_{I,J}, &A_{I,J} &= a(\mphi_J,\mphi_J) = \int_{\Omega}\nabla \mphi_J\cdot\nabla\mphi_I + \int_{\Omega}\mphi_J\mphi_I\\
-    B &=(B_I)_I, &B_I &= \ell(\mphi_I) = \int_{\Omega}f\mphi_I \underbrace{+ \int_{\Gamma}\gN\mphi_I}_{\text{Nouveau !}}
+    B &=(B_I)_I, &B_I &= \ell(\mphi_I) = \int_{\Omega}f\mphi_I \underbrace{+ \int_{\Gamma}\gN\mphi_I}_{\text{Nouveau !}},
   \end{aligned}
-,
+
 Au final, seule le membre de droite est modifié par rapport au cas de la condition de Neumann homogène. Autrement dit, la matrice :math:`A` est identique et il nous suffit de savoir calculer :math:`\int_{\Gamma}\gN\mphi_I` pour obtenir le second membre : pour cela, nous utilisons une règle de quadrature sur des segments. La technique est la même que pour le calcul de :math:`\int_{\Omega}f\mphi_I`. 
 
 Décomposons :math:`\Gamma` en :math:`N_{\Gamma}` segments (qui sont aussi des arêtes de triangles !) :math:`\sigma_q`, :math:`q=1,\ldots,N_{\Gamma}`. Chaque segment a deux sommets indicés :math:`[\vertice_1^{\sigma_q}, \vertice_2^{\sigma_q}]`. Nous notons :math:`\mphi_i^{\sigma_q} = \mphi_I|_{\sigma_q}` la restriction de la fonction de forme :math:`\mphi_I` au segment :math:`q`, tel que :math:`\vertice_i^{\sigma_q} = \vertice_I`. Nous pouvons alors décomposer :math:`B` comme une somme de contributions élémentaires sur les triangles et les segments. 
