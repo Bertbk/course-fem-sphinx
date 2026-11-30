@@ -205,21 +205,6 @@ Nous montrons maintenant que :math:`\Ho` muni de cette norme est complet.
   La suite de Cauchy :math:`(u_n)_n` est donc convergente dans :math:`H^1(\Omega)`, ce dernier est donc complet.
 
 
-Nous en déduisons le corollaire suivant:
-
-.. prf:corollary::
-  
-  :math:`H^1(\Omega)` est un espace de Hilbert pour le produit scalaire :math:`\PSH{\cdot}{\cdot}`.
-
-Nous avons également le résultat de densité suivant
-
-.. prf:proposition:: Admis
-  
-  L'espace :math:`\Cscr^{\infty}_c(\Omega)` est dense dans :math:`H^1(\Omega)` pour la norme :math:`\normH{\cdot}`.
-
-En particulier, l'espace :math:`\Cscr^{1}(\Omega)`, qui contient :math:`\Cscr^{\infty}_c(\Omega)`, est dense dans :math:`H^1(\Omega)` pour la norme :math:`\normH{\cdot}`. Ce résultat nous dit que :math:`H^1(\Omega)` est le "plus petit" espace complet contenant :math:`\Cscr^{1}(\Omega)` : c'est ce que nous cherchions !
-
-
 .. prf:remark::
     
   Les espaces de Sobolev sont aussi appelés espace d'énergie : les quantités qui le composent sont *d'énergie finie* et ont plus de liberté que les fonctions continues, elles peuvent par exemple (et sous conditions) être singulière en certains points, comme l'énergie.

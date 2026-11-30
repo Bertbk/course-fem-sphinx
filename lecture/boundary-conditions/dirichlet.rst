@@ -36,11 +36,17 @@ Nous sommes théoriquement bloqué. Nous sommes tentés de dire que :math:`\dn u
 
 En terme de dérivabilité, l'espace :math:`\Ho` est suffisant pour la solution :math:`u` et les fonctions tests :math:`v`. Il manque toutefois la condition de Dirichlet, dite **essentielle**, qui doit être incluse dans l'espace fonctionnel. Pour cela, en rappelant que :math:`\gamma` est l'application trace de :math:`\Ho` sur :math:`L^2(\Gamma)`, nous introduisons un espace de Sobolev qui prend en compte cette condition de Dirichlet.
 
-.. math:: \Hoz = \enstq{u\in\Ho}{\gamma u = 0},
+.. math::
+  :label: eq-caract-Hoz
+
+  \Hoz = \enstq{u\in\Ho}{\gamma u = 0},
 
 La formulation faible s'écrit alors
 
-.. math:: \left\{\begin{aligned}
+.. math:: 
+  :label: eq-dirichlet-wf
+
+  \left\{\begin{aligned}
   &\text{Trouver } u\in\Hoz\text{ tel que}\\
   &\forall v\in\Hoz, \quad a(u,v)=\ell(v),
   \end{aligned}\right.
@@ -58,19 +64,43 @@ avec
 
   Attention, c'est parce que :math:`v` est nul sur :math:`\Gamma` que l'intégrale sur :math:`\Gamma` s'annule. Ce n'est pas parce que :math:`\dn u=0` ! D'ailleurs, sauf si :math:`u=0` partout, il y a fort à parier que :math:`\dn u\neq 0` !
 
+Remarques sur l'espace :math:`\Hoz`
++++++++++++++++++++++++++++++++++++
 
-Démontrons maintenant que cette formulation faible admet une unique solution. Commençons tout d'abord par montrer que :math:`\Hoz` est un espace de Hilbert.
+Bien que présenté dans l'autre sens, l'équation :eq:`eq-caract-Hoz` **caractérise** l'espace :math:`\Hoz` mais **ne le définit pas**. En effet et en réalité, :math:`\Hoz` est défini comme étant l'adhérence de l'espace :math:`Cscr^{\infty}_c(\Omega)` pour la norme de :math:`\Ho`:
 
-.. prf:lemma::
+.. prf:definition::
 
-  L'espace :math:`\Ho` est de Hilbert
+  .. math::
 
-.. prf :remark::
+    \Hoz := \overline{\Cscr^{\infty}_c(\Omega)}^{\normH{\cdot}}
+  
+Autrement dit, l'espace :math:`\Cscr^{\infty}_c(\Omega)` (et :math:`\Cscr^{1}(\Omega)` qui le contient) sont denses dans :math:`\Hoz` pour la norme :math:`\normH{\cdot}`. Ce résultat nous dit que :math:`\Hoz` est le "plus petit" espace complet contenant :math:`\Cscr^{1}(\Omega)` (ou :math:`\Cscr^{\infty}_c(\Omega)`).
 
-  L'espace :math:`\Hoz` est le noyau de :math:`\gamma`, qui est continue, ce qui implique que :math:`\Hoz` est fermé. Comme de plus :math:`\Hoz\subset\Ho`, avec :math:`\Ho` un Hilbert, alors :math:`\Hoz` est également un Hilbert.
+.. prf:proposition:: Semi-Admis
 
+  Pour un domaine :math:`\Omega` suffisamment régulier (par exemple: Lipschitz), nous avons:
 
-Ensuite, la continuité de :math:`\ell` a déjà été démontrée dans :math:`\Ho` et donc dans :math:`\Hoz`. Occupons nous de :math:`a(\cdot,\cdot)`.
+    .. math:: \Hoz = \ker(\gamma) = \enstq{u\in\Ho}{\gamma u = 0}.
+
+.. prf:proof::
+
+  Nous démontrons uniquement l'inclusion :math:`\Hoz \subset \ker(\gamma)`, l'autre étant plus technique. L'espace :math:`\Hoz` étant fermé, considérons une suite :math:`(v_n)` de :math:`\Ccinfty` convergeante vers :math:`v\in\Ho` au sens de la norme :math:`\Ho`. Puisque :math:`v_n` est à support compact alors elle est nulle au voisinage du bord :math:`\Omega` et en particulier nous avons :math:`\gamma(v_n) = 0`. La continuité de l'opérateur :math:`\gamma` nous permet d'obtenir
+
+  .. math:: \gamma(v_n) \to \gamma(v)
+
+  Cela implique que :math:`\gamma(v) = 0` et donc que :math:`\Hoz \subset \ker(\gamma)`.
+
+Comme :math:`\Hoz` est fermé (par définition), nous en déduisons le corollaire suivant:
+
+.. prf:corollary::
+  
+  :math:`\Hoz` est un espace de Hilbert pour le produit scalaire :math:`\PSH{\cdot}{\cdot}`.
+
+Existence et unicité de la solution
++++++++++++++++++++++++++++++++++++
+
+Démontrons maintenant que la formulation faible :eq:`eq-dirichlet-wf` admet une unique solution. L'espace :math:`\Hoz` est de Hilbert et la continuité de :math:`\ell` a déjà été montrée. Il ne nous reste qu'à démontrer la continuité et la coercivité de :math:`a(\cdot,\cdot)`.
 
 - Continuité de :math:`a(\cdot,\cdot)`.
 
@@ -88,24 +118,76 @@ Ensuite, la continuité de :math:`\ell` a déjà été démontrée dans :math:`\
 
   .. math:: \normL{\nabla u}^2 \geq C \normH{u}^2 =  C\left(\normL{u}^2 + \normL{\nabla u}^2\right)
 
-L'inégalité de Poincaré vient alors à notre rescousse !
+C'est ici qu'intervient **l'inégalité de Poincaré**.
 
-.. prf:proposition:: Inégalité de Poincaré (admise)
+.. prf:proposition:: Inégalité de Poincaré
 
   Il existe une constante :math:`C` ne dépendant que de :math:`\Omega` telle que 
 
   .. math:: \forall u\in\Hoz, \qquad \normL{\nabla u} \geq C \normH{u}
 
+.. prf:proof::
+
+  Commençons par le cas où :math:`\Omega` est un carré :math:`[0,L] \times [0,L]`. Commençons par travailler avec l'espace :math:`\Ccinfty`, nous étendrons le résultat à :math:`\Hoz` par densité. Soit :math:`v\in\Ccinfty`, nous avons :math:`v` est nulle sur le bord :math:`\partial\Omega` et donc :math:`v(0,y)=0` pour tout :math:`x`. Pour tout point :math:`(x,y)\in\Omega`, le théorème fondamental de l'analyse donne alors
+
+  .. math::
+    v(x,y) = \int_{0}^{x}\frac{\partial v}{\partial x}(t,y)\;\dd t. 
+  
+  Appliquons maintenant l'inégalité de Cauchy-Schwarz:
+
+  .. math::
+
+    \abs{v(x,y)}^2 = \abs{\int_{0}^{x}\frac{\partial v}{\partial x}(t,y)\;\dd t}^2 \leq \left(\int_{0}^{x}1^2\dd t\right)\left(\int_{0}^{x}\abs{\frac{\partial v}{\partial x}(t,y)}^2\;\dd t\right) \leq L \int_{0}^{L}\abs{\frac{\partial v}{\partial x}(t,y)}^2\;\dd t.
+
+  Nous intégrons maintenant sur le carré :math:`\Omega`:
+
+  .. math::
+
+    \int_{0}^L\int_{0}^L\abs{v(x,y)}^2 \dd x\dd y \leq  \int_{0}^{L}\int_{0}^{L}L\int_{0}^{L}\abs{\frac{\partial v}{\partial x}(t,y)}^2\;\dd t \dd x\dd y \leq  L^2\int_{0}^{L}\int_{0}^{L} \abs{\frac{\partial v}{\partial x}(t,y)}^2\;\dd t\dd y.
+    
+  Nous remarquons que nous avons finalement
+
+  .. math::
+
+    \normL{v}^2 \leq L^2 \normL{\partial_x v}^2.
+
+  Comme nous avons  :math:`\normL{\partial_x v} \leq \normL{\nabla v}`, nous avons donc
+
+  .. math::
+
+    \normL{v} \leq L \normL{\nabla v}.
+
+
+  Étendons maintenant  le résultat à :math:`\Hoz`. Pour tout :math:`v\in\Hoz`, il existe une suite de fonctions :math:`v_n\in\Ccinfty` convergente vers :math:`v` pour la norme :math:`\Ho`. D'après ce qui précède, nous avons
+
+  .. math::
+    \forall n, \qquad \normL{v_n} \leq L \normL{\nabla v_n}.
+
+  Par passage à la limite, nous avons bien:
+
+  .. math::
+    \normL{v} \leq L \normL{\nabla v}.
+
+  Pour un domaine :math:`\Omega` borné mais quelconque, il existe un carré :math:`Q = [0,L]\times[0,L]` qui contient :math:`\Omega`. Une fonction :math:`v\in\Ccinfty` peut alors être prolongée par continuité par zéro sur :math:`Q` et appartiendra à :math:`\Cscr_c^{\infty}(Q)`. Nous pouvons alors appliquer la démonstration qui précède.
+
+
+L'inégalité de Poincaré implique la coercivité de :math:`a(\cdot,\cdot)`. Toutes les hypothèses du théorème de Lax-Milgram sont vérifiées et la formulation faible du problème de Dirichlet homogène admet bien une unique solution. 
+
 .. prf:remark::
 
   L'inégalité de Poincaré est également valable si la condition de Dirichlet n'est posée que sur une partie :math:`\GammaD` du bord :math:`\Gamma`. Dans ce cas, l'espace considéré est :math:`\HoD := \enstq{v\in\Ho}{\gamma_{\GammaD}v = 0}` où :math:`\gamma_{\GammaD} \colon \Ho\to L^2(\GammaD)` est l'application trace sur :math:`\GammaD`. À noter que :math:`\HoD` est un Hilbert pour les mêmes raisons :math:`\Hoz` l'est.
+
+  Cela se constate dans le preuve : nous n'avons utilisé que le fait que la fonction soit nulle sur un des bords du carré.
 
 
 .. prf:remark::
 
   L'inégalité de Poincaré montre que la semi-norme :math:`v\mapsto \normL{\nabla v}` est une norme sur :math:`\Ho` et est équivalente à la norme usuelle :math:`\normH{\cdot}`, puisque l'on a :math:`\normL{\nabla v} \geq C \normH{v}\geq C\normL{\nabla v}`.
 
-L'inégalité de Poincaré implique la coercivité de :math:`a(\cdot,\cdot)`. Toutes les hypothèses du théorème de Lax-Milgram sont vérifiées et la formulation faible du problème de Dirichlet homogène admet bien une unique solution. 
+.. prf:remark::
+
+  Intuitivement, l'inégalité signifie qu'une fonction qui s'annule au bord ne peut pas être grande partout si son gradient est petit partout.
+
 
 Implémentation
 ++++++++++++++

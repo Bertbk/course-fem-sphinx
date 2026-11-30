@@ -166,7 +166,9 @@ mathjax3_config = {
             'Deh':'{\\widehat{D}^e}', 
             'Me':['{M^e_{#1}}', 1], 
             'De':['{D^e_{#1}}', 1], 
-            'enstq':['{\\left\\{#1 \\mathrel{}\\middle|\\mathrel{}#2\\right\\}}',2]
+            'enstq':['{\\left\\{#1 \\mathrel{}\\middle|\\mathrel{}#2\\right\\}}',2],
+            'Ccinfty':'{\\Cscr^{\\infty}_c(\\Omega)}',
+            'dd':'{\\rm d}'
             }
         }   
     }

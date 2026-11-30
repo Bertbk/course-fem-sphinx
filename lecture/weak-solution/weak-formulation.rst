@@ -34,7 +34,7 @@ EDP (problème fort)
 
 Ce cours se concentre sur les équations aux dérivées partielles (EDP) elliptiques du second ordre, qui font appel à l'opérateur de Laplace [#]_ (ou *Laplacien*) :
 
-.. math::   \Delta := \frac{\partial^2}{\partial x} + \frac{\partial^2}{\partial y} = \frac{\partial^2}{\partial x_1} + \frac{\partial^2}{\partial x_2}.
+.. math::   \Delta := \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} = \frac{\partial^2}{\partial x_1^2} + \frac{\partial^2}{\partial x_2^2}.
 
 Nous considérons le problème générique suivant, appelé aussi problème de réaction-diffusion :
 
@@ -111,7 +111,7 @@ Le point de départ de notre analyse est la réécriture sous forme faible du pr
 
   \begin{aligned}
     -\Delta u + u=f \implies & -\int_{\Omega} \Delta u v + \int_{\Omega}uv = \int_{\Omega}fv\\
-    \implies &\int_{\Omega}\nabla u \cdot\nabla - \int_{\Gamma} \underbrace{(\dn u)}_{=0} v + c\int_{\Omega}uv = \int_{\Omega}fv 
+    \implies &\int_{\Omega}\nabla u \cdot\nabla v - \int_{\Gamma} \underbrace{(\dn u)}_{=0} v + \int_{\Omega}uv = \int_{\Omega}fv 
   \end{aligned}
 
 Nous obtenons alors :

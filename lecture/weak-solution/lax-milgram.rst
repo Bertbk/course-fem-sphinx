@@ -35,12 +35,12 @@ Toujours sans nous préoccuper des espaces fonctionnelles, nous devons énoncer 
 
   Alors la formulation faible :eq:`eq-fvlax` admet une unique solution. De plus cette solution dépend continûment de la forme linéaire :math:`\ell` :
 
-  .. math::  \norm{u} \leq \frac{M}{\alpha}C
+  .. math::  \norm{u} \leq \frac{C}{\alpha}
 
 
 .. prf:proof::
   
-  Comme il est question de forme linéaire, nous allons utiliser le Théorème de représentation de Riesz. En effet, pour tout :math:`w` de :math:`V`, l'application :math:`v\to a(w,v)` est anti-linéaire et continue de :math:`V` dans :math:`\Rb`. Il existe donc un unique élément de :math:`V`, noté :math:`A(w)` (Théorème de Riesz), tel que
+  Comme il est question de forme linéaire, nous allons utiliser le Théorème de représentation de Riesz. En effet, pour tout :math:`w` de :math:`V`, l'application :math:`v\to a(w,v)` est linéaire et continue de :math:`V` dans :math:`\Rb`. Il existe donc un unique élément de :math:`V`, noté :math:`A(w)` (Théorème de Riesz), tel que
   
   .. math:: \forall v\in V, \quad a(w,v) = \PS{A(w)}{v}.
 
@@ -52,7 +52,7 @@ Toujours sans nous préoccuper des espaces fonctionnelles, nous devons énoncer 
 
   .. math:: \forall w\in V, \qquad \|A(w)\| \leq M\|w\|.
 
-  Appliquons de nouveau le Théorème de représentation de Riesz au membre de droite, puisque :math:`\ell` est une forme anti-linéaire continue:
+  Appliquons de nouveau le Théorème de représentation de Riesz au membre de droite, puisque :math:`\ell` est une forme linéaire continue:
 
   .. math:: \exists! f\in V\text{ tel que } \|f\| = \|\ell\|_{V'} \text{ et } \forall v\in V, \ell(v) = \PS{f}{v}.
 
@@ -95,7 +95,15 @@ Toujours sans nous préoccuper des espaces fonctionnelles, nous devons énoncer 
 
   .. math:: \forall w\in V, \qquad \norm{A^{-1}(w)}\leq \frac{1}{\alpha}\norm{w}.
 
-  Ceci prouve que :math:`u` dépend continûment du membre de droite :math:`f` (qui dépend de :math:`\ell`). 
+  En remplaçant :math:`w` par :math:`f` et comme :math:`\norm{f} = `norm{\ell}_{V'}` , nous obtenons :
+
+  .. math:: \norm{u}\leq \frac{1}{\alpha}\norm{f} \leq \frac{1}{\alpha}\norm{\ell}_{V'}.
+
+  Enfin, cette expression peut être ramené à une inégalité avec la constante :math:`C` en rappelant que
+
+  .. math:: \norm{\ell}_{V'} = \sup_{v\in V, v\neq 0} \frac{|\ell(v)|}{\norm{v}} \leq C.
+
+  Ceci prouve que :math:`u` dépend continûment de :math:`\ell` et donc du second membre. 
 
 
 .. prf:remark::
